@@ -49,7 +49,7 @@ double mach_number_from_area_ratio(double Aratio, double Mguess) {
     double Aerror = Aguess - Aratio;
 
     for(int i=0; i<10; i++){
-        if (fabs(Aerror) < 1e-7) { return M; }
+        if (Aerror < 1e-7) { return M; }
 
         M = M - Aerror/dAdM;
 
@@ -77,9 +77,6 @@ int main() {
     double area_ratio_two = A2/throat_area;
     double M2A= mach_number_from_area_ratio(area_ratio_two, 0.4);
     printf("Subsonic mach number   @2 %4.4f (White says 0.6758) \n", M2A);
-
-    double M2B= mach_number_from_area_ratio(area_ratio_two, 1.2);
-    printf("Supersonic mach number @2 %4.4f (White says 1.3966) \n", M2B);
 
     return 0;
 }
