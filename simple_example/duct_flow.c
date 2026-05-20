@@ -1,6 +1,6 @@
 /*
-    Simple C example for cfteatime, solve Example 9.4 from
-    "Fluid Mechanics", Frank White, Chapter 9
+    Simple C example for cfteatime, solve Example 9.4
+    from "Fluid Mechanics", Frank White, Chapter 9
 
     @author: Nick Gibbons
 */
@@ -41,7 +41,7 @@ double area_ratio_from_mach_derivative(double M){
     return numerator0*numerator1*numerator2/denominator;
 }
 
-double mach_number_from_area_ratio(double Aratio, double Mguess) {
+double mach_from_area_ratio(double Aratio, double Mguess) {
     /* Use Newton's method to solve M from a known Aratio */
     double M = Mguess;
     double Aguess = area_ratio_from_mach_number(M);
@@ -57,7 +57,7 @@ double mach_number_from_area_ratio(double Aratio, double Mguess) {
         dAdM = area_ratio_from_mach_derivative(M);
         Aerror = Aguess - Aratio;
     }
-    printf("Failed to find correct Mach number for guess %e\n", Mguess);
+    printf("Failed to find Mach number for guess %e\n", Mguess);
     exit(1);
 }
 
@@ -69,14 +69,15 @@ int main() {
     printf("Mach Number at station 1 is %f\n", M1);
 
     double A1 = 0.05;
-    double throat_area_ratio = area_ratio_from_mach_number(M1);
-    double throat_area = A1/throat_area_ratio;
-    printf("Throat area is %f and ratio is %f\n", throat_area, throat_area_ratio);
+    double A1_on_Astar = area_ratio_from_mach_number(M1);
+    double throat_area = A1/A1_on_Astar;
+    printf("Throat area is %f and ratio is %f\n",
+                        throat_area, A1_on_Astar);
 
     double A2 = 0.036;
-    double area_ratio_two = A2/throat_area;
-    double M2A= mach_number_from_area_ratio(area_ratio_two, 0.4);
-    printf("Subsonic mach number   @2 %4.4f (White says 0.6758) \n", M2A);
+    double A2_on_Astar = A2/throat_area;
+    double M2A= mach_from_area_ratio(A2_on_Astar, 0.4);
+    printf("Subsonic Mach @2 %4.4f (0.6758) \n", M2A);
 
     return 0;
 }
