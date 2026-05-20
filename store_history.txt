@@ -1,0 +1,4 @@
+
+mkdir -p ~/.config/gdb
+echo 'set history save on' >> ~/.config/gdb/gdbinit
+echo 'set debuginfod enabled off' >> ~/.config/gdb/gdbinit
